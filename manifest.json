@@ -50,12 +50,6 @@
                 "default": "Ctrl+Shift+Y"
             },
             "description": "__MSG_commandDescription__"
-        },
-        "toggle_sidebar": {
-            "suggested_key": {
-                "default": "Ctrl+Shift+S"
-            },
-            "description": "Toggle Prayer Sidebar"
         }
     },
     "host_permissions": [
