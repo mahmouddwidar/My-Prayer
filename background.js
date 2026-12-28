@@ -43,16 +43,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 	});
 
 	scheduleDailyAlarm();
-
-	if (Notification.permission !== "granted") {
-		Notification.requestPermission((permission) => {
-			if (permission === "granted") {
-				console.log("Notification permission granted.");
-			} else {
-				console.log("Notification permission denied.");
-			}
-		});
-	}
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -283,10 +273,6 @@ async function setNotificationMode(notificationMode) {
 			console.log(`📅 Total alarms set: ${alarmsSet}`);
 			console.log("🔔 Current alarms:", allAlarms);
 
-			if (Notification.permission !== "granted") {
-				await Notification.requestPermission();
-			}
-
 			console.log("✅ Notifications enabled and alarms set");
 		} else {
 			const allAlarms = await chrome.alarms.getAll();
@@ -352,10 +338,6 @@ async function init() {
 
 		await setNotificationMode(options.notification);
 		toggleNotificationBtn();
-
-		if (options.notification && Notification.permission !== "granted") {
-			Notification.requestPermission();
-		}
 	} catch (error) {
 		console.error("Initialization failed:", error);
 	}
